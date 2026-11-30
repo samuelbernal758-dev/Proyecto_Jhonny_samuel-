@@ -5,6 +5,13 @@ export default function TarjetaPadre() {
   const [cantidad, setCantidad] = useState<number>(0);
   const valorUnitario = 18000;
 
+  const aumentar = () => setCantidad(cantidad + 1);
+  const disminuir = () => {
+    if (cantidad > 0) {
+        setCantidad (cantidad - 1);
+    }
+  }
+
   return (
     <View style={estilos.contenedor}>
       <Text style={estilos.titulo}>Nombre Producto</Text>
