@@ -1,11 +1,16 @@
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
-export default function Boton (){
-    return (
-        <TouchableOpacity style={estilos.Boton}>
-            <Text> Aumentar </Text>
-        </TouchableOpacity>
-    )
+type BotonProps = {
+  texto: string;
+  alPresionar: () => void;
+};
+
+export default function Boton({ texto, alPresionar }: BotonProps) {
+  return (
+    <TouchableOpacity style={estilos.Boton} onPress={alPresionar}>
+      <Text style={estilos.textoBoton}>{texto}</Text>
+    </TouchableOpacity>
+  );
 }
 
 const estilos = StyleSheet.create({
