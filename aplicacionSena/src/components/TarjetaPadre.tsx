@@ -17,11 +17,16 @@ export default function TarjetaPadre() {
       <Text style={estilos.titulo}>Nombre Producto</Text>
       <Text style={estilos.valores}>Valor Unitario</Text>
       <View style={estilos.filaBotones}>
-        <Boton texto="Disminuir" alPresionar={() => {}} />
-        <Boton texto="Aumentar" alPresionar={() => {}} />
+        <Boton texto="Disminuir" alPresionar={disminuir} />
+        <Boton texto="Aumentar" alPresionar={aumentar} />
       </View>
 
-      <Text style={estilos.valores}>Valor total</Text>
+      <Text style={estilos.valores}>Valor total: ${cantidad * valorUnitario} cop</Text>
+
+      <View style={estilos.filaBotones}>
+        <Boton texto="Comprar" alPresionar={() => alert("Compra realizada")} />
+        <Boton texto="Cancelar" alPresionar={() => setCantidad(0)} />
+      </View>
     </View>
   );
 }
