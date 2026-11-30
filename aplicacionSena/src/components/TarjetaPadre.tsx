@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet } from "react-native";
+import { ThemedView } from "@/components/themed-view";
+import { ThemedText } from "@/components/themed-text";
 import Boton from "./Boton";
 
 export default function TarjetaPadre() {
-  // Estado numérico para la cantidad (inicia en 0)
+  // Estado numérico para la cantidad 
   const [cantidad, setCantidad] = useState<number>(0);
   const valorUnitario = 18000;
 
@@ -16,32 +18,43 @@ export default function TarjetaPadre() {
   };
 
   return (
-    <View style={estilos.contenedor}>
-      <Text style={estilos.titulo}>Nombre Producto</Text>
-      <Text style={estilos.valores}>Valor Unitario: $ {valorUnitario} cop</Text>
+    <ThemedView style={estilos.contenedor}>
+      <ThemedText type="title" style={estilos.titulo}>
+        Nombre Producto
+      </ThemedText>
+      <ThemedText style={estilos.valores}>
+        Valor Unitario: $ {valorUnitario} cop
+      </ThemedText>
 
-      <View style={estilos.filaBotones}>
+      <ThemedView style={estilos.filaBotones}>
         <Boton texto="Disminuir" alPresionar={disminuir} />
         <Boton texto="Aumentar" alPresionar={aumentar} />
-      </View>
+      </ThemedView>
 
-      <Text style={estilos.valores}>Valor total: $ {cantidad * valorUnitario} cop</Text>
+      <ThemedText style={estilos.valores}>
+        Valor total: $ {cantidad * valorUnitario} cop
+      </ThemedText>
 
-      <View style={estilos.tarjeta}>
-        <Text style={estilos.tituloResumen}>Resumen del Pedido</Text>
-        <Text style={estilos.textoResumen}>Cantidad total: {cantidad}</Text>
-        <Text style={estilos.textoResumen}>Total a pagar: $ {cantidad * valorUnitario} cop</Text>
-      </View>
-    </View>
+      <ThemedView style={estilos.tarjeta}>
+        <ThemedText type="defaultSemiBold" style={estilos.tituloResumen}>
+          Resumen del Pedido
+        </ThemedText>
+        <ThemedText style={estilos.textoResumen}>
+          Cantidad total: {cantidad}
+        </ThemedText>
+        <ThemedText style={estilos.textoResumen}>
+          Total a pagar: $ {cantidad * valorUnitario} cop
+        </ThemedText>
+      </ThemedView>
+    </ThemedView>
   );
 }
 
 const estilos = StyleSheet.create({
   contenedor: {
-    backgroundColor: "#c0c0dc",
-    borderRadius: 10,
-    padding: 25,
-    width: 320,
+    borderRadius: 6,
+    flexDirection: "column",
+    padding: 20,
     gap: 10,
     alignItems: "center",
     justifyContent: "center",
@@ -49,13 +62,12 @@ const estilos = StyleSheet.create({
   filaBotones: {
     flexDirection: "row",
     gap: 15,
+    backgroundColor: "transparent", // Evita que el contenedor interno tape el fondo padre
   },
   valores: {
-    color: "#0f0fed",
     fontSize: 20,
   },
   titulo: {
-    color: "#1b5e20",
     fontSize: 28,
     fontWeight: "bold",
   },
@@ -73,10 +85,8 @@ const estilos = StyleSheet.create({
   tituloResumen: {
     fontWeight: "bold",
     fontSize: 16,
-    color: "#1b5e20",
   },
   textoResumen: {
     fontSize: 15,
-    color: "#000000",
   },
 });

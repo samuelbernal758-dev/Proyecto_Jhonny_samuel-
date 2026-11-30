@@ -1,28 +1,30 @@
-import Boton from "@/components/Boton";
+import { StyleSheet } from "react-native";
+import { ThemedView } from "@/components/themed-view";
+import { ThemedText } from "@/components/themed-text";
 import TarjetaPadre from "@/components/TarjetaPadre";
-import { StyleSheet, Text, View} from "react-native";
-//function inicio (){/}
 
-const inicio = ()=>{
-  return(
-    <view style={estilos.contenedor}>
-      <text style={estilos.titulo}>
-         AppSena
-      </text>
-      <TarjetaPadre></TarjetaPadre>
-    </view>
-  )
-}
+const Inicio = () => {
+  return (
+    <ThemedView style={estilos.contenedor}>
+      <ThemedText type="title" style={estilos.titulo}>
+        AppSena
+      </ThemedText>
+      <TarjetaPadre />
+    </ThemedView>
+  );
+};
 
-export default inicio 
+export default Inicio;
+
 const estilos = StyleSheet.create({
-  titulo:{
-    color: "#fd0909",
-    fontSize: 30
+  titulo: {
+    fontSize: 30,
+    marginBottom: 15,
   },
-  contenedor:{
+  contenedor: {
     flex: 1,
     alignItems: "center",
-    justifyContent: "center"
-  }
-})
+    justifyContent: "center",
+    padding: 16,
+  },
+});
