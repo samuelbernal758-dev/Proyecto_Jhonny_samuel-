@@ -2,6 +2,9 @@ import { StyleSheet, Text, View } from "react-native";
 import Boton from "./Boton";
 
 export default function TarjetaPadre() {
+  const [cantidad, setCantidad] = useState<number>(0);
+  const valorUnitario = 18000;
+
   return (
     <View style={estilos.contenedor}>
       <Text style={estilos.titulo}>Nombre Producto</Text>
