@@ -15,11 +15,15 @@ export default function Boton({ texto, alPresionar }: BotonProps) {
 
 const estilos = StyleSheet.create({
   Boton: {
-    //flex: 1,
-    backgroundColor: "#c0c0dc",
-    borderRadius: 6, 
-    flexDirection : "column",
+    backgroundColor: "#7986cb",
+    borderRadius: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
     alignItems: "center",
     justifyContent: "center",
-  }
+  },
+  textoBoton: {
+    color: "#ffffff",
+    fontWeight: "bold",
+  },
 });

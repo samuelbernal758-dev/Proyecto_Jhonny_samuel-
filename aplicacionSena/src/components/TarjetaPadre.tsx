@@ -1,12 +1,16 @@
 import { StyleSheet, Text, View } from "react-native";
-import Boton from "./Boton"
+import Boton from "./Boton";
 
 export default function TarjetaPadre() {
   return (
     <View style={estilos.contenedor}>
       <Text style={estilos.titulo}>Nombre Producto</Text>
       <Text style={estilos.valores}>Valor Unitario</Text>
-      <Boton></Boton>
+      <View style={estilos.filaBotones}>
+        <Boton texto="Disminuir" alPresionar={() => {}} />
+        <Boton texto="Aumentar" alPresionar={() => {}} />
+      </View>
+
       <Text style={estilos.valores}>Valor total</Text>
     </View>
   );
@@ -14,19 +18,25 @@ export default function TarjetaPadre() {
 
 const estilos = StyleSheet.create({
   contenedor: {
-    //flex: 1,
     backgroundColor: "#c0c0dc",
-    borderRadius: 6, 
-    flexDirection : "column",
+    borderRadius: 10,
+    padding: 25,
+    width: 300,
+    gap: 10,
     alignItems: "center",
     justifyContent: "center",
-  }, 
+  },
+  filaBotones: {
+    flexDirection: "row",
+    gap: 15,            
+  },
   valores: {
     color: "#0f0fed",
     fontSize: 20,
   },
   titulo: {
-    color: "#44e667",
+    color: "#1b5e20",
     fontSize: 30,
-  }, 
+    fontWeight: "bold",
+  },
 });
